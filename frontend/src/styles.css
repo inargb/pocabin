@@ -751,12 +751,24 @@ input:focus, textarea:focus, select:focus { outline: none; }
   height: clamp(9px, 1.4cqi, 13px);
   flex-shrink: 0;
 }
-/* Hide the text label in dense grids — icon-only pill keeps it readable.
-   Use container queries: when the binder is small, drop the label. */
-@container binder (max-width: 720px) {
-  .page-inner.grid-3 .card-status-label { display: none; }
-  .page-inner.grid-3 .card-status { padding: 3px; border-radius: 50%; }
-  .page-inner.grid-3 .card-status svg { width: 10px; height: 10px; }
+/* Compact pill (matches the Figma "_Status Pill / Size=Compact" variant):
+   3×3 cards are too narrow for a label at any binder width, so the pill is
+   always icon-only there. The label is hidden visually but stays in the
+   accessibility tree, so screen readers still announce the status. */
+.page-inner.grid-3 .card-status {
+  padding: clamp(3px, .45cqi, 5px);
+  border-radius: 50%;
+}
+.page-inner.grid-3 .card-status svg {
+  width:  clamp(9px, 1.1cqi, 11px);
+  height: clamp(9px, 1.1cqi, 11px);
+}
+.page-inner.grid-3 .card-status-label {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ──────────────────────────────────────────────────────
